@@ -1,0 +1,33 @@
+---
+// src/components/Footer.astro
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="mt-20 pb-12 border-t border-zinc-200 dark:border-zinc-800 pt-8">
+  <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-zinc-500 dark:text-zinc-500 font-medium">
+    
+    <div class="flex flex-col items-center md:items-start gap-1">
+      <p>&copy; {currentYear} Dmitry Zheglov</p>
+      <div class="flex items-center gap-1.5 text-xs text-zinc-400 dark:text-zinc-600">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-zinc-400 dark:bg-zinc-700 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-zinc-400 dark:bg-zinc-700"></span>
+        </span>
+        <span>Amsterdam, NL</span>
+      </div>
+    </div>
+
+    <nav class="flex items-center gap-8">
+      <a href="https://linkedin.com/in/dzheglov" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors">
+        LinkedIn
+      </a>
+      <a href="https://github.com/dzheglov/cv" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors">
+        GitHub
+      </a>
+      <a href="mailto:your-email@example.com" class="hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors">
+        Contact
+      </a>
+    </nav>
+    
+  </div>
+</footer>

@@ -1,0 +1,35 @@
+---
+// This path says: "Go up one folder to 'src', then into 'layouts'"
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404: Lost in the Latent Space" description="Page not found.">
+  <div class="flex flex-col items-center justify-center py-20 sm:py-32 text-center">
+    
+    <span class="text-xs font-mono font-bold tracking-widest uppercase text-zinc-400 dark:text-zinc-600 mb-4">
+      Error Code: 404
+    </span>
+
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-6">
+      Lost in the Latent Space.
+    </h1>
+
+    <p class="text-lg text-zinc-600 dark:text-zinc-400 max-w-md leading-relaxed mb-10">
+      It seems you've wandered into a dimension where this page doesn't exist. Let's optimize your path and get you back home.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center gap-4">
+      <a href="/" class="inline-flex items-center justify-center px-6 py-2.5 text-sm font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200 transition-colors">
+        Return Home
+      </a>
+      <a href="/ml-tech" class="text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors">
+        Read ML Notes &rarr;
+      </a>
+    </div>
+
+    <div class="mt-16 opacity-20 dark:opacity-10 pointer-events-none select-none">
+      <div class="w-64 h-px bg-gradient-to-r from-transparent via-zinc-500 to-transparent"></div>
+    </div>
+
+  </div>
+</BaseLayout>

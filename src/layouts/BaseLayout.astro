@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro'; // <-- Add this import!
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="dark antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://rsms.me/">
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  </head>
+  
+  <body class="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50 min-h-screen selection:bg-zinc-800 selection:text-white">
+    <div class="max-w-3xl mx-auto px-6 py-12 md:py-20">
+
+      <Header /> 
+      
+      <main>
+        <slot />
+      <main>
+
+      <Footer />
+
+      </div>
+  </body>
+</html>

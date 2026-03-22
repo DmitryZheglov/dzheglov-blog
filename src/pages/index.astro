@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+
+// Fetch and sort recent posts
+const allPosts = await getCollection('blog');
+const recentPosts = allPosts
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5); 
+---
+
+<BaseLayout title="Dmitry Zheglov | ML Engineer" description="Machine Learning Engineer @ Booking.com. Writing about ML, product, and travel.">
+  
+  <section class="py-16 sm:py-24 flex flex-col gap-6 sm:gap-8">
+    
+    <div class="space-y-3">
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+        Hi, I'm Dmitry Zheglov.
+      </h1>
+      <h2 class="text-xl sm:text-2xl font-medium text-zinc-700 dark:text-zinc-300">
+        Machine Learning Engineer @ Booking.com in Amsterdam.
+      </h2>
+    </div>
+
+    <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+      I build scalable ML infrastructure and translate complex models into business value. Here, I write about my technical learnings, the intersection of ML and product, and my travels around the world.
+    </p>
+
+    <div class="flex flex-wrap items-center gap-4 mt-2">
+      <a href="/ml-tech" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium rounded-lg bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200 transition-colors">
+        Read ML Notes
+      </a>
+      <a href="/travel" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium rounded-lg border border-zinc-200 text-zinc-900 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
+        Travel Journal
+      </a>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-6 mt-4 text-sm font-medium text-zinc-500 dark:text-zinc-400">
+      <a href="https://linkedin.com/in/dzheglov" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors flex items-center gap-1 group">
+        LinkedIn
+        <span class="inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+      </a>
+      <a href="https://github.com/dzheglov/cv" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors flex items-center gap-1 group">
+        Resume / CV
+        <span class="inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+      </a>
+    </div>
+
+  </section>
+
+  <hr class="border-zinc-200 dark:border-zinc-800 my-8" />
+
+  <section>
+    <h3 class="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 mb-8">
+      Recent Posts
+    </h3>
+    
+    <div class="flex flex-col gap-6">
+      {recentPosts.length > 0 ? (
+        recentPosts.map((post) => (
+          <PostCard post={post} />
+        ))
+      ) : (
+        <p class="text-zinc-500 dark:text-zinc-400 italic">No posts published yet.</p>
+      )}
+    </div>
+  </section>
+
+</BaseLayout>

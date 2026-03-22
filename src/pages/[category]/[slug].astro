@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets'; // Import the Image component
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => {
+    const [category, slug] = post.id.split('/');
+    return {
+      params: { category, slug },
+      props: { post },
+    };
+  });
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="max-w-2xl mx-auto py-10">
+    
+    {post.data.cover && (
+      <Image 
+        src={post.data.cover} 
+        alt={post.data.coverAlt || post.data.title}
+        width={1200}
+        height={600}
+        class="rounded-xl mb-10 object-cover shadow-sm border border-zinc-200 dark:border-zinc-800"
+      />
+    )}
+
+    <header class="mb-10">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4">
+        {post.data.title}
+      </h1>
+      <div class="flex items-center gap-3 text-zinc-500 dark:text-zinc-400 text-sm font-medium">
+        <span class="bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded text-xs uppercase tracking-wide">
+          {post.data.category}
+        </span>
+        <span>&bull;</span>
+        <time>{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+      </div>
+    </header>
+
+    <div class="prose prose-zinc dark:prose-invert max-w-none 
+      prose-headings:font-bold prose-headings:tracking-tight
+      prose-a:text-zinc-900 dark:prose-a:text-zinc-50 prose-a:underline-offset-4
+      prose-pre:rounded-xl prose-pre:border prose-pre:border-zinc-200 dark:prose-pre:border-zinc-800
+      prose-img:rounded-xl">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
